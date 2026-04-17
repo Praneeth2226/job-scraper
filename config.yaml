@@ -1,0 +1,83 @@
+# Job Search Configuration
+# ========================
+
+# Target roles to search for
+roles:
+  - "Data Scientist"
+  - "AI Engineer"
+  - "ML Engineer"
+  - "Machine Learning Engineer"
+  - "Data Analyst"
+
+# Experience level keywords to include in searches
+experience_keywords:
+  - "fresher"
+  - "entry level"
+  - "junior"
+  - "0-2 years"
+  - "0-1 years"
+
+# Target locations
+locations:
+  - "Remote"
+  - "India Remote"
+  - "Bangalore"
+  - "Hyderabad"
+  - "Chennai"
+
+# Job board site filters for Google search
+job_sites:
+  linkedin:
+    enabled: true
+    site: "linkedin.com/jobs"
+    label: "LinkedIn"
+  indeed:
+    enabled: true
+    site: "indeed.com"
+    label: "Indeed"
+  naukri:
+    enabled: true
+    site: "naukri.com"
+    label: "Naukri"
+  wellfound:
+    enabled: true
+    site: "wellfound.com"
+    label: "Wellfound"
+  instahyre:
+    enabled: true
+    site: "instahyre.com"
+    label: "Instahyre"
+  glassdoor:
+    enabled: true
+    site: "glassdoor.co.in"
+    label: "Glassdoor"
+
+# Google search settings
+search:
+  # Max results per query (Google returns ~10 per page)
+  results_per_query: 10
+  # Delay between requests in seconds (be respectful)
+  delay_min: 3
+  delay_max: 7
+  # Only include results from the last N days (via Google tbs parameter)
+  # Options: null (no filter), 1, 7, 30
+  recency_days: 7
+  # User agent rotation
+  user_agents:
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+# Output settings
+output:
+  # Directory for output files (relative to script location)
+  dir: "output"
+  # Keep last N digest files
+  keep_last: 30
+
+# Deduplication
+dedup:
+  # If true, skips URLs already seen in previous runs
+  skip_seen: true
+  # File to track seen URLs
+  seen_file: "output/.seen_urls.json"
